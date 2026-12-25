@@ -56,9 +56,9 @@ namespace Assets.Algorithms
                        )
                     {
                         if (floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] != int.MaxValue
-                            && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] < floorDistances[(int)visitingElement.Location.x - 1, (int)visitingElement.Location.z])
+                            && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1 < floorDistances[(int)visitingElement.Location.x - 1, (int)visitingElement.Location.z])
                         {
-                            floorDistances[(int)visitingElement.Location.x - 1, (int)visitingElement.Location.z] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
+                            floorDistances[(int)visitingElement.Location.x - 1, (int)visitingElement.Location.z] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1;
                             predecessors[(int)visitingElement.Location.x - 1, (int)visitingElement.Location.z] = mapObject.FloorElements[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
                         }
                     }
@@ -67,9 +67,9 @@ namespace Assets.Algorithms
                         )
                     {
                         if (floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] != int.MaxValue
-                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] < floorDistances[(int)visitingElement.Location.x + 1, (int)visitingElement.Location.z])
+                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1 < floorDistances[(int)visitingElement.Location.x + 1, (int)visitingElement.Location.z])
                         {
-                            floorDistances[(int)visitingElement.Location.x + 1, (int)visitingElement.Location.z] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
+                            floorDistances[(int)visitingElement.Location.x + 1, (int)visitingElement.Location.z] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1;
                             predecessors[(int)visitingElement.Location.x + 1, (int)visitingElement.Location.z] = mapObject.FloorElements[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
                         }
                     }
@@ -78,9 +78,9 @@ namespace Assets.Algorithms
                         )
                     {
                         if (floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] != int.MaxValue
-                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] < floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z - 1])
+                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1 < floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z - 1])
                         {
-                            floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z - 1] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
+                            floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z - 1] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1;
                             predecessors[(int)visitingElement.Location.x, (int)visitingElement.Location.z - 1] = mapObject.FloorElements[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
                         }
                     }
@@ -89,9 +89,9 @@ namespace Assets.Algorithms
                        )
                     {
                         if (floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] != int.MaxValue
-                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] < floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z + 1])
+                           && floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1 < floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z + 1])
                         {
-                            floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z + 1] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
+                            floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z + 1] = floorDistances[(int)visitingElement.Location.x, (int)visitingElement.Location.z] + 1;
                             predecessors[(int)visitingElement.Location.x, (int)visitingElement.Location.z + 1] = mapObject.FloorElements[(int)visitingElement.Location.x, (int)visitingElement.Location.z];
                         }
                     }
